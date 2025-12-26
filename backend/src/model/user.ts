@@ -13,6 +13,10 @@ export const UserSchema = new mongoose.Schema(
         email: {
             type: String,
         },
+        user_type: {
+            type: Number,
+            default: 0
+        },
         password: {
             type: String,
         },

@@ -2,7 +2,9 @@ import User, { IUserDocument } from "../model/user";
 import { Request, Response } from "express";
 import mongoose from "mongoose";
 import { status } from "../constants/user.constants";
-
+import bcrypt from "bcrypt";
+import dotenv from "dotenv";
+dotenv.config();
 
 export const createUser = async (req: Request, res: Response) => {
     try {
@@ -10,11 +12,12 @@ export const createUser = async (req: Request, res: Response) => {
         console.log("ulla vathutan");
         const created_by = req.body.userId;  // Assuming userId is set in req.body by authentication middleware
         const updated_by = req.body.userId;
-         
+        const hashedPassword = await bcrypt.hash(password, 10);
+
         const newUser: IUserDocument = new User({
             name,
             email,  
-            password,
+            password: hashedPassword,
             fk_role_id: new mongoose.Types.ObjectId(fk_role_id),
             create_at: new Date(),
             update_at: new Date(),

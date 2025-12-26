@@ -62,3 +62,5 @@ nx-report.json
 # Backup files
 *.bak
 *.tmp
+.angular/cache/20.3.13/frontend/vite/deps_ssr/@angular_ssr_node.js.map
+.angular/
